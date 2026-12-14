@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARAGUAY MEDICAL - CATALOGO DE INSUMOS </title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Encabezado superior fijo -->
+    <header class="topbar">
+      <div class="brand-row">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">PARAGUAY MEDICAL</h1>
+          <p class="brand-sub">Catálogo móvil · Cotización directa</p>
+        </div>
+      </div>
+
+      <button type="button" class="icon-btn" id="openQuoteTopBtn" aria-label="Abrir lista de cotización">
+        <span>Pedido</span>
+        <span class="badge" id="topQuoteCount">0</span>
+      </button>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content" id="topSection">
+      <!-- Banner 3D con texto superpuesto sobre capa visual -->
+      <section class="hero-3d" aria-label="Destacado de insumos hospitalarios">
+        <div class="hero-3d-card">
+          <div class="hero-visual-bg" aria-hidden="true">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="grid-overlay"></div>
+          </div>
+          <div class="hero-content">
+            <span class="hero-tag">LÍNEA CLÍNICA, HIGIENE &amp; QUIRÓFANO</span>
+            <h2 class="hero-heading">Insumos médicos listos para cotizar</h2>
+            <p class="hero-desc">
+              Consultá presentaciones, talles y medidas, y armá tu pedido al instante por WhatsApp.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buscador y filtros por categoría -->
+      <section class="controls-section" id="searchSection" aria-label="Buscar y filtrar insumos">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Buscar por nombre, código, talle o medida..."
+            autocomplete="off"
+          />
+          <button type="button" class="clear-btn" id="clearSearchBtn" aria-label="Limpiar búsqueda" hidden>
+            ×
+          </button>
+        </div>
+
+        <div class="category-chips" id="categoryChips" role="tablist" aria-label="Categorías de insumos">
+          <!-- Renderizado dinámico desde app.js -->
+        </div>
+      </section>
+
+      <!-- Contador de resultados -->
+      <div class="results-bar">
+        <span id="resultsCount">Mostrando insumos</span>
+        <button type="button" class="link-btn" id="resetFiltersBtn" hidden>Ver todo</button>
+      </div>
+
+      <!-- Grilla de productos con efecto 3D sutil y texto sobre imagen -->
+      <section class="catalog-grid" id="catalogGrid" aria-label="Listado de insumos">
+        <!-- Renderizado dinámico desde app.js -->
+      </section>
+    </main>
+
+    <!-- Barra inferior fija para uso con una mano en celular -->
+    <nav class="bottom-nav" aria-label="Navegación rápida">
+      <button type="button" class="nav-item active" id="navCatalogBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+        <span>Catálogo</span>
+      </button>
+
+      <button type="button" class="nav-item" id="navSearchBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <span>Buscar</span>
+      </button>
+
+      <button type="button" class="nav-item" id="navQuoteBtn">
+        <div class="nav-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" stroke-linecap="round" />
+          </svg>
+          <span class="nav-badge" id="bottomQuoteCount">0</span>
+        </div>
+        <span>Cotización</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal / Ficha técnica del insumo -->
+  <div class="backdrop" id="detailBackdrop" hidden>
+    <div class="sheet detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="sheet-handle"></div>
+      <button type="button" class="close-sheet-btn" id="closeDetailBtn" aria-label="Cerrar ficha">×</button>
+
+      <div class="detail-hero" id="detailHero">
+        <img id="detailImg" src="" alt="" />
+        <div class="detail-hero-overlay">
+          <span class="overlay-chip" id="detailCategory">Categoría</span>
+          <h2 class="detail-title" id="detailTitle">Nombre del insumo</h2>
+          <p class="detail-code" id="detailCode">COD-000</p>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="meta-row">
+          <div class="meta-box">
+            <span class="meta-label">Presentación</span>
+            <strong class="meta-value" id="detailUnit">—</strong>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Disponibilidad</span>
+            <strong class="meta-value stock-ok" id="detailStock">Stock disponible</strong>
+          </div>
+        </div>
+
+        <p class="detail-desc" id="detailDesc"></p>
+
+        <div class="detail-actions">
+          <div class="qty-box">
+            <button type="button" class="qty-btn" id="detailMinusBtn" aria-label="Restar cantidad">−</button>
+            <span class="qty-value" id="detailQtyValue">1</span>
+            <button type="button" class="qty-btn" id="detailPlusBtn" aria-label="Sumar cantidad">+</button>
+          </div>
+          <button type="button" class="primary-btn" id="addFromDetailBtn">
+            Agregar a cotización
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal / Lista de cotización y envío por WhatsApp -->
+  <div class="backdrop" id="quoteBackdrop" hidden>
+    <div class="sheet quote-sheet" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+      <div class="sheet-handle"></div>
+      <div class="quote-header">
+        <div>
+          <h2 class="quote-title" id="quoteTitle">Lista de Cotización</h2>
+          <p class="quote-sub">Revisá cantidades y enviá el pedido directo</p>
+        </div>
+        <button type="button" class="close-sheet-btn static-close" id="closeQuoteBtn" aria-label="Cerrar cotización">×</button>
+      </div>
+
+      <div class="quote-items" id="quoteItemsList">
+        <!-- Renderizado dinámico desde app.js -->
+      </div>
+
+      <div class="quote-footer" id="quoteFooter">
+        <div class="client-field">
+          <label for="clientNameInput">Hospital / Institución / Contacto (opcional)</label>
+          <input
+            type="text"
+            id="clientNameInput"
+            placeholder="Ej: Sanatorio Central - Compras"
+          />
+        </div>
+
+        <div class="quote-summary-row">
+          <span>Ítems seleccionados:</span>
+          <strong id="quoteTotalUnits">0 unidades/cajas</strong>
+        </div>
+
+        <div class="quote-actions">
+          <button type="button" class="secondary-btn" id="clearQuoteBtn">Vaciar</button>
+          <button type="button" class="whatsapp-btn" id="sendWhatsAppBtn">
+            Enviar por WhatsApp
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
